@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <!-- Configuración básica del documento y viewport adaptativo -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12372A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Bitácora Financiera & Inmobiliaria — Gestión Pasiva e Inversión Real</title>
+
+  <!-- Tailwind CSS por CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            bosque: {
+              950: '#0B231A',
+              900: '#12372A',
+              800: '#184434',
+              700: '#1E5641',
+              600: '#276B52',
+            },
+            ambar: {
+              500: '#E07A38',
+              600: '#D96B27',
+              700: '#B8561B',
+            },
+            marfil: {
+              50: '#F8FAF9',
+              100: '#F2F5F3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans y Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js para gráficas interactivas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Números tabulares para evitar saltos visuales en cálculos y sliders */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Estilo refinado para barras de desplazamiento */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(18, 55, 42, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Limpiar flechas nativas de inputs numéricos */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Sliders personalizados con acento ámbar/esmeralda */
+    input[type="range"].range-financiero {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #D7E2DC;
+      outline: none;
+    }
+    input[type="range"].range-financiero::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #D96B27;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].range-financiero::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #D96B27;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-marfil-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-ambar-600/20 selection:text-bosque-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. CABECERA SUPERIOR INSTITUCIONAL                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-bosque-900/95 backdrop-blur border-b border-bosque-700/70 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Logo y Título -->
+        <a href="#inicio" onclick="goToModule('passive')" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-bosque-700 border border-emerald-400/30 flex items-center justify-center text-white shadow-sm group-hover:bg-bosque-600 transition">
+            <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">
+              Bitácora de Capital
+            </span>
+            <span class="hidden sm:block text-[11px] text-emerald-200/80 font-medium">
+              Gestión Pasiva · Inversión Inmobiliaria
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación directa a secciones/módulos (escritorio) -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Navegación principal">
+          <a href="#inicio" class="px-3 py-2 rounded-lg text-emerald-100 hover:text-white hover:bg-bosque-800 transition">
+            Inicio
+          </a>
+          <button type="button" onclick="goToModule('notes')" class="px-3 py-2 rounded-lg text-emerald-100 hover:text-white hover:bg-bosque-800 transition cursor-pointer">
+            Cuaderno
+          </button>
+          <button type="button" onclick="goToModule('passive')" class="px-3 py-2 rounded-lg text-emerald-100 hover:text-white hover:bg-bosque-800 transition cursor-pointer">
+            Gestión Pasiva
+          </button>
+          <button type="button" onclick="goToModule('realestate')" class="px-3 py-2 rounded-lg text-emerald-100 hover:text-white hover:bg-bosque-800 transition cursor-pointer">
+            Inmobiliaria
+          </button>
+          <button type="button" onclick="goToModule('live')" class="px-3 py-2 rounded-lg text-emerald-100 hover:text-white hover:bg-bosque-800 transition cursor-pointer">
+            Datos en Vivo
+          </button>
+        </nav>
+
+        <!-- Botones de acción -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button type="button" onclick="openQuickNote()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-300/40 text-white hover:bg-bosque-800 transition cursor-pointer">
+            + Nuevo apunte
+          </button>
+          <button type="button" onclick="scrollToCalculators()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ambar-600 hover:bg-ambar-700 text-white shadow-sm transition cursor-pointer">
+            Ir a calculadoras
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de navegación rápida en móvil y tablet -->
+      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5 text-xs font-medium">
+        <a href="#inicio" class="px-2.5 py-1.5 rounded-lg bg-bosque-800/90 text-emerald-100 whitespace-nowrap">Inicio</a>
+        <button type="button" onclick="goToModule('notes')" class="px-2.5 py-1.5 rounded-lg bg-bosque-800/60 hover:bg-bosque-800 text-emerald-100 whitespace-nowrap cursor-pointer">Cuaderno</button>
+        <button type="button" onclick="goToModule('passive')" class="px-2.5 py-1.5 rounded-lg bg-bosque-800/60 hover:bg-bosque-800 text-emerald-100 whitespace-nowrap cursor-pointer">Gestión Pasiva</button>
+        <button type="button" onclick="goToModule('realestate')" class="px-2.5 py-1.5 rounded-lg bg-bosque-800/60 hover:bg-bosque-800 text-emerald-100 whitespace-nowrap cursor-pointer">Inmobiliaria</button>
+        <button type="button" onclick="goToModule('live')" class="px-2.5 py-1.5 rounded-lg bg-bosque-800/60 hover:bg-bosque-800 text-emerald-100 whitespace-nowrap cursor-pointer">Datos en Vivo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación Toast no bloqueante -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-bosque-950 text-white px-4 py-3 rounded-xl shadow-xl border border-emerald-500/40 flex items-center gap-2.5 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-ambar-500 shrink-0"></span>
+      <span id="toastMessage">Listo</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SECCIÓN HERO EN DOS COLUMNAS SOBRE FONDO VERDE BOSQUE / ESMERALDA  -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="bg-gradient-to-br from-bosque-900 via-bosque-800 to-bosque-700 text-white border-b border-bosque-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Columna izquierda: Tesis, enfoque y CTA principal -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bosque-950/50 border border-emerald-300/25 text-xs font-semibold text-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-ambar-500"></span>
+            Cuaderno personal de aprendizaje y análisis financiero
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.15]">
+            Construyendo patrimonio a largo plazo con método y claridad
+          </h1>
+
+          <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed max-w-xl">
+            Este espacio reúne todo lo que voy aprendiendo sobre <strong class="font-semibold text-white">gestión pasiva indexada</strong> e <strong class="font-semibold text-white">inversión inmobiliaria</strong>, acompañado de hojas de cálculo interactivas y gráficas actualizables para probar hipótesis con números reales.
+          </p>
+
+          <!-- Puntos clave de enfoque -->
+          <ul class="space-y-2.5 pt-1 text-sm text-emerald-50">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-5 h-5 rounded-md bg-ambar-600/25 border border-ambar-500/60 text-ambar-500 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Bajos costes y disciplina:</strong> carteras diversificadas, control de comisiones (TER), rebalanceo metódico y horizonte plurianual.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-5 h-5 rounded-md bg-ambar-600/25 border border-ambar-500/60 text-ambar-500 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Control de riesgos y colchón real:</strong> provisión de vacancia, mantenimiento y análisis prudente de deuda antes de apalancarse.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-5 h-5 rounded-md bg-ambar-600/25 border border-ambar-500/60 text-ambar-500 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Métricas reales:</strong> rentabilidad neta, cash-flow, ROCE y poder adquisitivo ajustado a la inflación.</span>
+            </li>
+          </ul>
+
+          <!-- Botón principal destacado en acento ámbar cálido -->
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="scrollToCalculators()" class="px-6 py-3.5 rounded-xl bg-ambar-600 hover:bg-ambar-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-black/20 transition cursor-pointer">
+              Explorar simuladores y hojas de cálculo
+            </button>
+            <button type="button" onclick="goToModule('notes')" class="px-4 py-3.5 rounded-xl bg-bosque-950/50 hover:bg-bosque-950/80 border border-emerald-300/30 text-emerald-100 font-semibold text-sm transition cursor-pointer">
+              Leer apuntes recientes
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Panel integrado con gráfica interactiva en tiempo real -->
+        <div class="lg:col-span-6">
+          <div class="bg-bosque-950/65 backdrop-blur border border-emerald-300/25 rounded-2xl p-4 sm:p-6 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-emerald-300/15">
+              <div>
+                <span id="heroChartBadge" class="text-[11px] font-bold uppercase tracking-wider text-ambar-500">
+                  Simulador de Interés Compuesto
+                </span>
+                <h2 id="heroChartTitle" class="text-base sm:text-lg font-bold text-white mt-0.5">
+                  Evolución del Patrimonio Proyectado
+                </h2>
+              </div>
+              <div class="text-right tabular-nums">
+                <span id="heroChartKpiLabel" class="block text-[11px] text-emerald-200/75">Capital Final Nominal</span>
+                <span id="heroChartKpiValue" class="text-lg sm:text-xl font-extrabold text-white font-mono">0 €</span>
+              </div>
+            </div>
+
+            <!-- Contenedor de la gráfica principal vinculada -->
+            <div class="relative h-64 sm:h-72 w-full">
+              <canvas id="heroEvolutionChart"></canvas>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-emerald-300/15 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100/80">
+              <span id="heroChartFooter">Vinculado en tiempo real al simulador de Gestión Pasiva</span>
+              <button type="button" onclick="goToModule('live')" class="text-ambar-500 hover:text-amber-400 font-semibold underline underline-offset-2 cursor-pointer">
+                Usar datos de Google Sheets →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SECCIÓN DE MÓDULOS INTERACTIVOS                                    -->
+  <!-- ===================================================================== -->
+  <main id="modulos" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+
+    <!-- Selector de pestañas de módulos -->
+    <div class="bg-white rounded-2xl p-2 border border-slate-200/90 shadow-sm flex flex-wrap sm:grid sm:grid-cols-4 gap-2" role="tablist" aria-label="Módulos de trabajo">
+      <button type="button" role="tab" aria-selected="true" id="modTab-notes" onclick="goToModule('notes')" class="mod-tab flex-1 px-4 py-3 rounded-xl text-sm font-bold transition cursor-pointer flex items-center justify-center gap-2 bg-bosque-900 text-white shadow-sm">
+        <span>Cuaderno de Apuntes</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="modTab-passive" onclick="goToModule('passive')" class="mod-tab flex-1 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 text-slate-700 hover:bg-slate-100">
+        <span>Gestión Pasiva</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="modTab-realestate" onclick="goToModule('realestate')" class="mod-tab flex-1 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 text-slate-700 hover:bg-slate-100">
+        <span>Inversión Inmobiliaria</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="modTab-live" onclick="goToModule('live')" class="mod-tab flex-1 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 text-slate-700 hover:bg-slate-100">
+        <span>Datos en Vivo</span>
+      </button>
+    </div>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- MÓDULO A: CUADERNO DE APUNTES                                       -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="panel-notes" role="tabpanel" class="space-y-6">
+      <!-- Barra de filtros, búsqueda y acciones -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setNoteCategory('Todas')" data-note-cat="Todas" class="note-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-bosque-900 text-white cursor-pointer">
+            Todas
+          </button>
+          <button type="button" onclick="setNoteCategory('Gestión Pasiva')" data-note-cat="Gestión Pasiva" class="note-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Gestión Pasiva
+          </button>
+          <button type="button" onclick="setNoteCategory('Inmobiliaria')" data-note-cat="Inmobiliaria" class="note-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Inmobiliaria
+          </button>
+          <button type="button" onclick="setNoteCategory('General')" data-note-cat="General" class="note-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            General
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <input type="search" id="noteSearchInput" oninput="renderNotesList()" placeholder="Buscar concepto o idea..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <button type="button" onclick="toggleNoteComposer(true)" class="px-4 py-2 rounded-xl bg-ambar-600 hover:bg-ambar-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            + Crear nota
+          </button>
+          <button type="button" onclick="openExportModal()" class="px-3.5 py-2 rounded-xl bg-bosque-50 hover:bg-bosque-100 text-bosque-900 border border-bosque-700/20 text-sm font-semibold transition cursor-pointer">
+            Exportar JSON/JS
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario para redactar nueva nota -->
+      <div id="noteComposerBox" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-bosque-700/30 shadow-md space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-bosque-900">Nueva anotación de aprendizaje</h3>
+            <p class="text-xs text-slate-500">Admite Markdown básico: <code class="bg-slate-100 px-1 rounded">**negrita**</code>, viñetas con <code class="bg-slate-100 px-1 rounded">- </code> o <code class="bg-slate-100 px-1 rounded">• </code> y citas con <code class="bg-slate-100 px-1 rounded">&gt; </code>.</p>
+          </div>
+          <button type="button" onclick="toggleNoteComposer(false)" class="text-slate-400 hover:text-slate-700 text-sm font-semibold px-2 py-1 cursor-pointer">
+            Cerrar ✕
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="md:col-span-2">
+            <label for="newNoteTitle" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Título</label>
+            <input type="text" id="newNoteTitle" placeholder="Ej: Regla del 4% y secuencia de rentabilidades" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+          </div>
+          <div>
+            <label for="newNoteCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Categoría</label>
+            <select id="newNoteCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-700">
+              <option value="Gestión Pasiva">Gestión Pasiva</option>
+              <option value="Inmobiliaria">Inmobiliaria</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="newNoteBody" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Contenido (Markdown básico)</label>
+          <textarea id="newNoteBody" rows="6" placeholder="> Idea principal o cita de lectura&#10;&#10;Escribe aquí tus notas usando **negritas** y listas:&#10;- Punto clave 1&#10;- Punto clave 2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-bosque-700"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span class="text-xs text-slate-500">Guardado automático en <code class="bg-slate-100 px-1 rounded">localStorage</code> del navegador.</span>
+          <button type="button" onclick="saveNewNote()" class="px-5 py-2.5 rounded-xl bg-bosque-900 hover:bg-bosque-800 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+            Guardar en cuaderno
+          </button>
+        </div>
+      </div>
+
+      <!-- Listado de tarjetas desplegables de apuntes -->
+      <div id="notesListContainer" class="space-y-4">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- MÓDULO B: GESTIÓN PASIVA (SIMULADOR + REBALANCEO TIPO EXCEL)        -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="panel-passive" role="tabpanel" class="hidden space-y-8">
+
+      <!-- 1. Simulador de Interés Compuesto con Sliders + Inputs sincronizados -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-bosque-700">Proyección de Capital</span>
+            <h2 class="text-xl font-bold text-bosque-900">Simulador de Interés Compuesto e Inflación</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Ajusta los controles deslizantes o escribe valores exactos. Actualiza la gráfica principal y el desglose.</p>
+          </div>
+          <button type="button" onclick="resetCompoundDefaults()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer self-start sm:self-auto">
+            Restablecer valores
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Panel de controles sincronizados (5 cols) -->
+          <div class="lg:col-span-5 bg-marfil-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
+
+            <!-- Capital inicial -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="simInitialNum" class="text-xs font-bold text-slate-700">Capital inicial (€)</label>
+                <input type="number" id="simInitialNum" min="0" max="5000000" step="500" value="15000" oninput="syncCompoundControl('initial', this.value)" class="w-28 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-right font-mono text-sm font-bold text-bosque-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <input type="range" id="simInitialRange" min="0" max="250000" step="1000" value="15000" oninput="syncCompoundControl('initial', this.value)" class="w-full range-financiero" />
+            </div>
+
+            <!-- Aportación mensual -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="simMonthlyNum" class="text-xs font-bold text-slate-700">Aportación mensual (€)</label>
+                <input type="number" id="simMonthlyNum" min="0" max="100000" step="50" value="500" oninput="syncCompoundControl('monthly', this.value)" class="w-28 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-right font-mono text-sm font-bold text-bosque-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <input type="range" id="simMonthlyRange" min="0" max="5000" step="25" value="500" oninput="syncCompoundControl('monthly', this.value)" class="w-full range-financiero" />
+            </div>
+
+            <!-- Rentabilidad anual e Inflación -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1.5">
+                  <label for="simRateNum" class="text-xs font-bold text-slate-700">Rentabilidad (%)</label>
+                  <input type="number" id="simRateNum" min="0" max="30" step="0.1" value="7.5" oninput="syncCompoundControl('rate', this.value)" class="w-20 px-2 py-1 rounded-lg bg-white border border-slate-300 text-right font-mono text-sm font-bold text-bosque-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+                </div>
+                <input type="range" id="simRateRange" min="0" max="18" step="0.25" value="7.5" oninput="syncCompoundControl('rate', this.value)" class="w-full range-financiero" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1.5">
+                  <label for="simInflationNum" class="text-xs font-bold text-slate-700">Inflación (%)</label>
+                  <input type="number" id="simInflationNum" min="0" max="20" step="0.1" value="2.5" oninput="syncCompoundControl('inflation', this.value)" class="w-20 px-2 py-1 rounded-lg bg-white border border-slate-300 text-right font-mono text-sm font-bold text-slate-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+                </div>
+                <input type="range" id="simInflationRange" min="0" max="10" step="0.25" value="2.5" oninput="syncCompoundControl('inflation', this.value)" class="w-full range-financiero" />
+              </div>
+            </div>
+
+            <!-- Años -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="simYearsNum" class="text-xs font-bold text-slate-700">Horizonte temporal (años)</label>
+                <input type="number" id="simYearsNum" min="1" max="50" step="1" value="20" oninput="syncCompoundControl('years', this.value)" class="w-20 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-right font-mono text-sm font-bold text-ambar-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <input type="range" id="simYearsRange" min="1" max="45" step="1" value="20" oninput="syncCompoundControl('years', this.value)" class="w-full range-financiero" />
+            </div>
+
+            <!-- Resumen de resultados tabulares -->
+            <div class="pt-3 border-t border-slate-200 space-y-2 text-xs sm:text-sm tabular-nums">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Capital total aportado:</span>
+                <span id="kpiTotalInvested" class="font-mono font-bold text-slate-900">0 €</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Intereses compuestos netos:</span>
+                <span id="kpiTotalInterest" class="font-mono font-bold text-bosque-700">0 €</span>
+              </div>
+              <div class="flex justify-between pt-1.5 border-t border-slate-200/80 text-sm sm:text-base">
+                <span class="font-bold text-bosque-900">Valor final nominal:</span>
+                <span id="kpiFinalNominal" class="font-mono font-extrabold text-bosque-900">0 €</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Poder adquisitivo real (hoy):</span>
+                <span id="kpiFinalReal" class="font-mono font-bold text-ambar-700">0 €</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfica secundaria detallada de interés compuesto (7 cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm sm:text-base font-bold text-bosque-900">Aportaciones vs. Intereses y Valor Real</h3>
+              <span class="text-xs text-slate-500">Barras apiladas + línea ajustada a inflación</span>
+            </div>
+            <div class="relative h-72 sm:h-80 w-full">
+              <canvas id="compoundDetailChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Tabla interactiva tipo Excel de Rebalanceo de Cartera -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-marfil-50/70">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-bosque-700">Hoja de Cálculo · Asignación de Activos</span>
+            <h2 class="text-lg sm:text-xl font-bold text-bosque-900">Rebalanceo de Cartera con Aportación Nueva</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Edita directamente los porcentajes objetivo y el valor actual de cada posición.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+            <label for="rebalanceNewCash" class="text-xs sm:text-sm font-bold text-bosque-900 whitespace-nowrap">
+              Aportación nueva (€):
+            </label>
+            <input type="number" id="rebalanceNewCash" min="0" step="50" value="1200" oninput="recalculateRebalance()" class="w-28 px-3 py-1.5 rounded-lg bg-emerald-50/70 border border-emerald-300 text-right font-mono font-extrabold text-bosque-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 p-5 sm:p-6">
+          <!-- Tabla Excel (8 cols) -->
+          <div class="xl:col-span-8 overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse tabular-nums">
+              <thead>
+                <tr class="bg-bosque-900 text-white text-[11px] uppercase tracking-wider">
+                  <th class="py-3 px-3 font-semibold">Activo / Fondo</th>
+                  <th class="py-3 px-3 font-semibold text-right">Objetivo %</th>
+                  <th class="py-3 px-3 font-semibold text-right">Valor Actual (€)</th>
+                  <th class="py-3 px-3 font-semibold text-right">Peso Actual</th>
+                  <th class="py-3 px-3 font-semibold text-right">Desviación</th>
+                  <th class="py-3 px-3 font-semibold text-right bg-bosque-800 text-amber-300">Comprar (€)</th>
+                  <th class="py-3 px-2 text-center w-10"></th>
+                </tr>
+              </thead>
+              <tbody id="rebalanceTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                <!-- Filas generadas por JS -->
+              </tbody>
+              <tfoot class="bg-marfil-100 font-bold text-slate-900 border-t-2 border-slate-300 text-xs sm:text-sm">
+                <tr>
+                  <td class="py-3 px-3">TOTAL</td>
+                  <td id="rebTotalTarget" class="py-3 px-3 text-right font-mono">100.0%</td>
+                  <td id="rebTotalCurrent" class="py-3 px-3 text-right font-mono">0 €</td>
+                  <td class="py-3 px-3 text-right font-mono">100.0%</td>
+                  <td class="py-3 px-3 text-right text-slate-400">—</td>
+                  <td id="rebTotalBuy" class="py-3 px-3 text-right font-mono font-extrabold text-bosque-700">0 €</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div class="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="addRebalanceRow()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 transition cursor-pointer">
+                + Añadir fila de activo
+              </button>
+              <span id="rebWeightWarning" class="hidden text-xs font-semibold text-ambar-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
+                La suma de objetivos no es 100%. Ajusta los porcentajes para un reequilibrio exacto.
+              </span>
+            </div>
+          </div>
+
+          <!-- Gráfica comparativa Peso Actual vs Objetivo (4 cols) -->
+          <div class="xl:col-span-4 bg-marfil-50 rounded-xl p-4 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-bosque-900">Peso Actual vs. Objetivo (%)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Visualización rápida de desviaciones de cartera.</p>
+            </div>
+            <div class="relative h-64 w-full my-3">
+              <canvas id="rebalanceAllocationChart"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Las compras sugeridas dirigen la nueva aportación hacia los activos por debajo de su peso objetivo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- MÓDULO C: INVERSIÓN INMOBILIARIA                                    -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="panel-realestate" role="tabpanel" class="hidden space-y-6">
+
+      <!-- 4 Tarjetas KPI principales -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Rentabilidad Bruta</span>
+          <p id="reKpiGross" class="text-2xl sm:text-3xl font-extrabold font-mono text-bosque-900 mt-1">0.00%</p>
+          <span class="text-[11px] text-slate-400">Alquiler anual / Inversión total</span>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Rentabilidad Neta</span>
+          <p id="reKpiNet" class="text-2xl sm:text-3xl font-extrabold font-mono text-bosque-700 mt-1">0.00%</p>
+          <span class="text-[11px] text-slate-400">NOI anual / Inversión total</span>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ambar-500/40 shadow-sm">
+          <span class="text-xs font-bold text-ambar-700">ROCE (Capital Propio)</span>
+          <p id="reKpiRoce" class="text-2xl sm:text-3xl font-extrabold font-mono text-ambar-600 mt-1">0.00%</p>
+          <span class="text-[11px] text-slate-500">Cash-Flow anual / Fondos propios</span>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Cash-Flow Mensual</span>
+          <p id="reKpiCfMonth" class="text-2xl sm:text-3xl font-extrabold font-mono text-bosque-900 mt-1">0 €</p>
+          <span id="reKpiCfYearSub" class="text-[11px] text-slate-400">0 € al año</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Columna izquierda: 3 bloques limpios de parámetros (6 cols) -->
+        <div class="lg:col-span-6 space-y-5 tabular-nums">
+
+          <!-- Bloque 1: Compra y Reforma -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-bosque-900 text-white flex items-center justify-between">
+              <h3 class="text-sm font-bold tracking-wide uppercase">1. Compra y Reforma</h3>
+              <span class="text-xs text-emerald-200 font-mono">Inversión inicial</span>
+            </div>
+            <div class="p-5 space-y-3.5 text-sm">
+              <div class="flex items-center justify-between gap-3">
+                <label for="rePrice" class="text-slate-700 font-medium">Precio de compra (€)</label>
+                <input type="number" id="rePrice" min="0" step="1000" value="135000" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <label for="reTaxesPct" class="text-slate-700 font-medium">Impuestos compraventa — ITP (%)</label>
+                <input type="number" id="reTaxesPct" min="0" max="25" step="0.5" value="8" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <label for="reClosingCosts" class="text-slate-700 font-medium">Notaría, registro y gestoría (€)</label>
+                <input type="number" id="reClosingCosts" min="0" step="100" value="2400" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <label for="reRenovation" class="text-slate-700 font-medium">Reforma y amueblamiento (€)</label>
+                <input type="number" id="reRenovation" min="0" step="500" value="14000" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between font-bold text-bosque-900">
+                <span>Inversión Total Llave en Mano</span>
+                <span id="reTotalInvestment" class="font-mono text-base">0 €</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque 2: Financiación con interruptor de hipoteca -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-bosque-800 text-white flex items-center justify-between gap-3">
+              <h3 class="text-sm font-bold tracking-wide uppercase">2. Financiación</h3>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="reMortgageToggle" checked onchange="toggleMortgageInputs()" class="sr-only peer" />
+                <span class="text-xs font-semibold text-emerald-100">Hipoteca</span>
+                <div class="w-10 h-5 bg-bosque-950 rounded-full peer peer-checked:bg-ambar-600 relative transition">
+                  <span id="reToggleKnob" class="w-4 h-4 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform translate-x-5"></span>
+                </div>
+              </label>
+            </div>
+
+            <div id="reMortgageFields" class="p-5 space-y-3.5 text-sm">
+              <div class="flex items-center justify-between gap-3">
+                <label for="reLtvPct" class="text-slate-700 font-medium">Financiación sobre precio compra (%)</label>
+                <input type="number" id="reLtvPct" min="0" max="100" step="5" value="70" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="reInterestPct" class="block text-xs font-semibold text-slate-600 mb-1">Interés TIN anual (%)</label>
+                  <input type="number" id="reInterestPct" min="0" max="15" step="0.1" value="2.8" oninput="calculateRealEstateModel()" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+                </div>
+                <div>
+                  <label for="reLoanYears" class="block text-xs font-semibold text-slate-600 mb-1">Plazo (años)</label>
+                  <input type="number" id="reLoanYears" min="1" max="40" step="1" value="25" oninput="calculateRealEstateModel()" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-marfil-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <div>
+                <span class="font-bold text-bosque-900 block">Capital propio aportado</span>
+                <span id="reMortgageSummaryText" class="text-slate-500 font-mono text-xs">Cuota mensual: 0,00 €</span>
+              </div>
+              <span id="reOwnCapitalOut" class="font-mono font-extrabold text-base text-ambar-700">0 €</span>
+            </div>
+          </div>
+
+          <!-- Bloque 3: Explotación -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-bosque-700 text-white flex items-center justify-between">
+              <h3 class="text-sm font-bold tracking-wide uppercase">3. Explotación</h3>
+              <span class="text-xs text-emerald-100 font-mono">Ingresos y gastos</span>
+            </div>
+            <div class="p-5 space-y-3.5 text-sm">
+              <div class="flex items-center justify-between gap-3">
+                <label for="reMonthlyRent" class="text-slate-700 font-medium">Alquiler mensual estimado (€)</label>
+                <input type="number" id="reMonthlyRent" min="0" step="25" value="950" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-emerald-50/60 border border-emerald-300 text-right font-mono font-bold text-bosque-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <label for="reAnnualFixed" class="text-slate-700 font-medium">Gastos fijos anuales (IBI, comunidad, seguros) (€)</label>
+                <input type="number" id="reAnnualFixed" min="0" step="50" value="1400" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <label for="reVacancyMaintPct" class="text-slate-700 font-medium">Vacancia y mantenimiento (% alquiler)</label>
+                <input type="number" id="reVacancyMaintPct" min="0" max="60" step="1" value="8" oninput="calculateRealEstateModel()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Columna derecha: Gráficas comparativas y de amortización/retorno (6 cols) -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- Gráfica 1: Comparativa mensual de ingresos, gastos, hipoteca y cash-flow -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <h3 class="text-base font-bold text-bosque-900">Comparativa Mensual de Explotación (€/mes)</h3>
+            <p class="text-xs text-slate-500 mb-4">Alquiler bruto frente a gastos operativos, cuota de préstamo y cash-flow libre.</p>
+            <div class="relative h-60 w-full">
+              <canvas id="reMonthlyCompareChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Gráfica 2: Evolución de amortización de deuda y retorno acumulado -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <h3 class="text-base font-bold text-bosque-900">Amortización de Deuda y Retorno Acumulado</h3>
+            <p class="text-xs text-slate-500 mb-4">Evolución del principal amortizado y del retorno acumulado (cash-flow + amortización).</p>
+            <div class="relative h-64 w-full">
+              <canvas id="reAmortizationChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- MÓDULO D: DATOS EN VIVO (GOOGLE SHEETS CSV)                          -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="panel-live" role="tabpanel" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-bosque-700">Sincronización Externa</span>
+            <h2 class="text-lg sm:text-xl font-bold text-bosque-900">Datos en Vivo desde Google Sheets (CSV)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Publica una hoja en Google Sheets como CSV (<code class="bg-slate-100 px-1 rounded">Archivo &gt; Compartir &gt; Publicar en la web &gt; CSV</code>) y actualiza la tabla y la gráfica principal bajo demanda.
+            </p>
+          </div>
+          <div id="liveSyncStatus" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold shrink-0">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span>Sin sincronizar aún</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <div class="lg:col-span-7">
+            <label for="googleSheetCsvUrl" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              URL pública CSV de Google Sheets
+            </label>
+            <input type="url" id="googleSheetCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="syncFromGoogleSheets()" class="flex-1 px-4 py-2.5 rounded-xl bg-bosque-900 hover:bg-bosque-800 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+              Actualizar ahora
+            </button>
+            <button type="button" onclick="loadSampleLiveDataset()" class="px-4 py-2.5 rounded-xl bg-ambar-600 hover:bg-ambar-700 text-white text-sm font-semibold transition cursor-pointer">
+              Cargar ejemplo
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-marfil-50 rounded-xl p-3.5 border border-slate-200/80 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span>
+            <strong>Estructura recomendada de columnas:</strong> <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">Periodo, Valor, Aportaciones</code> (o bien <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">Activo, ObjetivoPct, ValorActual</code> para actualizar el rebalanceo).
+          </span>
+          <button type="button" onclick="pushLiveSeriesToHero()" class="text-bosque-900 hover:text-bosque-700 font-bold underline underline-offset-2 cursor-pointer shrink-0">
+            Mostrar serie en gráfica principal
+          </button>
+        </div>
+
+        <!-- Tabla volcada de datos en vivo -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 tabular-nums">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr id="liveTableHead" class="bg-bosque-900 text-white uppercase text-[11px] tracking-wider">
+                <th class="py-3 px-4 font-semibold">Periodo / Etiqueta</th>
+                <th class="py-3 px-4 font-semibold text-right">Patrimonio / Valor</th>
+                <th class="py-3 px-4 font-semibold text-right">Aportaciones / Referencia</th>
+              </tr>
+            </thead>
+            <tbody id="liveTableBody" class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td colspan="3" class="py-6 px-4 text-center text-slate-400">
+                  Pulsa "Cargar ejemplo" o pega tu enlace CSV de Google Sheets y pulsa "Actualizar ahora".
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PARA EXPORTAR APUNTES COMO BLOQUE JSON / JS                     -->
+  <!-- ===================================================================== -->
+  <div id="exportJsonModal" class="fixed inset-0 z-50 hidden bg-bosque-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 border border-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-bosque-900">Exportar apuntes para código público</h3>
+        <button type="button" onclick="closeExportModal()" class="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Copia este bloque y sustituye <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">INITIAL_NOTES</code> dentro del <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">&lt;script&gt;</code> de tu <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">index.html</code> para publicar tus notas de forma permanente.
+      </p>
+      <textarea id="exportJsonOutput" rows="11" readonly class="w-full p-3.5 rounded-xl bg-bosque-950 text-emerald-300 font-mono text-xs border border-bosque-800 focus:outline-none"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeExportModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          Cerrar
+        </button>
+        <button type="button" onclick="copyExportBlock()" class="px-4 py-2 rounded-xl bg-ambar-600 hover:bg-ambar-700 text-white text-sm font-bold shadow-sm cursor-pointer">
+          Copiar bloque
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página sobrio -->
+  <footer class="bg-bosque-900 text-emerald-100/80 border-t border-bosque-800 py-6 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Bitácora de Capital · Gestión Pasiva & Inversión Inmobiliaria</span>
+      <span>Herramienta personal educativa · Las simulaciones no constituyen asesoramiento financiero</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT COMPLETA                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // Formateadores numéricos en euros (español)
+    const fmtEur = (val) =>
+      new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Number.isFinite(val) ? val : 0);
+
+    const fmtEurDec = (val) =>
+      new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number.isFinite(val) ? val : 0);
+
+    // Escape seguro de HTML
+    function escapeHtml(text) {
+      return String(text ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[ch]));
+    }
+
+    // Notificación visual temporal
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // -----------------------------------------------------------------------
+    // NAVEGACIÓN ENTRE MÓDULOS Y ACCIONES DE CABECERA / HERO
+    // -----------------------------------------------------------------------
+    function goToModule(moduleKey) {
+      const validKeys = ['notes', 'passive', 'realestate', 'live'];
+      const target = validKeys.includes(moduleKey) ? moduleKey : 'passive';
+
+      validKeys.forEach((key) => {
+        const panel = document.getElementById(`panel-${key}`);
+        const tab = document.getElementById(`modTab-${key}`);
+        const isSelected = key === target;
+
+        if (panel) panel.classList.toggle('hidden', !isSelected);
+        if (tab) {
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.className = isSelected
+            ? 'mod-tab flex-1 px-4 py-3 rounded-xl text-sm font-bold transition cursor-pointer flex items-center justify-center gap-2 bg-bosque-900 text-white shadow-sm'
+            : 'mod-tab flex-1 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 text-slate-700 hover:bg-slate-100';
+        }
+      });
+
+      // Redibujar gráficos de la pestaña activa para asegurar dimensiones exactas
+      if (target === 'passive') {
+        updateCompoundSimulation();
+        recalculateRebalance();
+      } else if (target === 'realestate') {
+        calculateRealEstateModel();
+      }
+    }
+
+    function scrollToCalculators() {
+      goToModule('passive');
+      document.getElementById('modulos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openQuickNote() {
+      goToModule('notes');
+      toggleNoteComposer(true);
+      document.getElementById('modulos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('newNoteTitle').focus(), 150);
+    }
+
+    // -----------------------------------------------------------------------
+    // MÓDULO A: CUADERNO DE APUNTES CON MARKDOWN BÁSICO
+    // -----------------------------------------------------------------------
+    const INITIAL_NOTES = [
+      {
+        id: 101,
+        title: 'Comisiones bajas y traspasos en gestión pasiva',
+        category: 'Gestión Pasiva',
+        date: '2026-11-28',
+        expanded: true,
+        body: `> El interés compuesto trabaja para ti cuando reduces fricciones y costes recurrentes.
+
+En **gestión pasiva indexada**, cada punto porcentual de comisión anual merma la capitalización a 20 o 30 años:
+- Priorizar fondos o ETFs con **TER reducido** y réplica física o sintética transparente.
+- Aprovechar el régimen de **traspasos sin tributación** entre fondos indexados para reequilibrar sin adelantar impuestos.
+- Aportar de forma sistemática y evitar movimientos impulsivos en caídas de mercado.`
+      },
+      {
+        id: 102,
+        title: 'Análisis prudente antes de comprar un inmueble en alquiler',
+        category: 'Inmobiliaria',
+        date: '2026-12-02',
+        expanded: false,
+        body: `> No confundir alquiler bruto con rentabilidad real ni con flujo de caja libre.
+
+Al evaluar una operación inmobiliaria conviene revisar siempre:
+- **Inversión total:** precio + ITP/impuestos + notaría/registro + reforma/puesta a punto.
+- **Gastos reales:** IBI, comunidad, seguros, reparaciones y un colchón de **vacancia e imprevistos**.
+- **Apalancamiento:** comparar el coste de la financiación frente al **ROCE** y comprobar que el cash-flow resiste subidas de gastos o meses sin inquilino.`
+      },
+      {
+        id: 103,
+        title: 'Sistema de registro: anotar aprendizajes con fecha y tesis',
+        category: 'General',
+        date: '2026-12-05',
+        expanded: false,
+        body: `Registrar por escrito lo que aprendo evita sesgos de memoria. Cada nota útil incluye:
+- **Contexto o fuente:** libro, informe, operación analizada o duda resuelta.
+- **Regla práctica:** cómo se aplica en mi día a día o en mis hojas de cálculo.`
+      }
+    ];
+
+    let notesData = loadStoredNotes();
+    let currentNoteCategory = 'Todas';
+
+    function loadStoredNotes() {
+      try {
+        const raw = localStorage.getItem('bitacora_capital_notes_v1');
+        if (!raw) return [...INITIAL_NOTES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...INITIAL_NOTES];
+      } catch (e) {
+        return [...INITIAL_NOTES];
+      }
+    }
+
+    function persistNotes() {
+      try {
+        localStorage.setItem('bitacora_capital_notes_v1', JSON.stringify(notesData));
+      } catch (e) {
+        showToast('No se pudo guardar en el almacenamiento local');
+      }
+    }
+
+    // Formateador Markdown básico: **negrita**, listas (- / •) y citas (>)
+    function renderBasicMarkdown(rawText) {
+      const lines = String(rawText || '').split('\n');
+      let html = '';
+      let inList = false;
+
+      const formatInline = (str) =>
+        escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-bosque-900">$1</strong>');
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+          continue;
+        }
+
+        // Lista con guion o viñeta
+        if (/^[-•*]\s+/.test(trimmed)) {
+          if (!inList) {
+            html += '<ul class="list-disc pl-5 space-y-1.5 my-2 text-slate-700">';
+            inList = true;
+          }
+          const itemText = trimmed.replace(/^[-•*]\s+/, '');
+          html += `<li>${formatInline(itemText)}</li>`;
+          continue;
+        }
+
+        if (inList) {
+          html += '</ul>';
+          inList = false;
+        }
+
+        // Cita
+        if (/^>\s?/.test(trimmed)) {
+          const quoteText = trimmed.replace(/^>\s?/, '');
+          html += `<blockquote class="border-l-4 border-ambar-600 bg-marfil-50 pl-3.5 py-2 my-2.5 rounded-r-lg italic text-slate-700">${formatInline(quoteText)}</blockquote>`;
+          continue;
+        }
+
+        // Párrafo normal
+        html += `<p class="my-2 text-slate-700 leading-relaxed">${formatInline(trimmed)}</p>`;
+      }
+
+      if (inList) {
+        html += '</ul>';
+      }
+
+      return html || '<p class="text-slate-400 italic">Sin contenido.</p>';
+    }
+
+    function setNoteCategory(category) {
+      currentNoteCategory = category;
+      document.querySelectorAll('.note-cat-btn').forEach((btn) => {
+        const active = btn.dataset.noteCat === category;
+        btn.className = active
+          ? 'note-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-bosque-900 text-white cursor-pointer'
+          : 'note-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      renderNotesList();
+    }
+
+    function toggleNoteComposer(forceOpen) {
+      const box = document.getElementById('noteComposerBox');
+      if (typeof forceOpen === 'boolean') {
+        box.classList.toggle('hidden', !forceOpen);
+      } else {
+        box.classList.toggle('hidden');
+      }
+    }
+
+    function toggleSingleNote(noteId) {
+      notesData = notesData.map((n) => (n.id === noteId ? { ...n, expanded: !n.expanded } : n));
+      persistNotes();
+      renderNotesList();
+    }
+
+    function deleteNoteById(noteId) {
+      notesData = notesData.filter((n) => n.id !== noteId);
+      persistNotes();
+      renderNotesList();
+      showToast('Nota eliminada');
+    }
+
+    function saveNewNote() {
+      const title = document.getElementById('newNoteTitle').value.trim();
+      const category = document.getElementById('newNoteCategory').value;
+      const body = document.getElementById('newNoteBody').value.trim();
+
+      if (!title || !body) {
+        showToast('Completa el título y el contenido de la nota');
+        return;
+      }
+
+      const newNote = {
+        id: Date.now(),
+        title,
+        category,
+        date: new Date().toISOString().slice(0, 10),
+        expanded: true,
+        body,
+      };
+
+      notesData.unshift(newNote);
+      persistNotes();
+
+      document.getElementById('newNoteTitle').value = '';
+      document.getElementById('newNoteBody').value = '';
+      toggleNoteComposer(false);
+      renderNotesList();
+      showToast('Nota guardada en tu cuaderno');
+    }
+
+    function renderNotesList() {
+      const container = document.getElementById('notesListContainer');
+      const searchTerm = (document.getElementById('noteSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = notesData.filter((note) => {
+        const matchesCat = currentNoteCategory === 'Todas' || note.category === currentNoteCategory;
+        const matchesQuery =
+          !searchTerm ||
+          note.title.toLowerCase().includes(searchTerm) ||
+          note.body.toLowerCase().includes(searchTerm);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 border border-dashed border-slate-300 text-center text-sm text-slate-500">
+            No se encontraron apuntes con ese filtro o búsqueda.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((note) => {
+          const badgeClasses =
+            note.category === 'Gestión Pasiva'
+              ? 'bg-bosque-900/10 text-bosque-900 border-bosque-700/20'
+              : note.category === 'Inmobiliaria'
+                ? 'bg-ambar-600/10 text-ambar-700 border-ambar-600/25'
+                : 'bg-slate-100 text-slate-700 border-slate-200';
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition">
+              <div class="p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer hover:bg-marfil-50/70 transition" onclick="toggleSingleNote(${note.id})">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${badgeClasses}">
+                      ${escapeHtml(note.category)}
+                    </span>
+                    <span class="text-xs font-mono text-slate-400 tabular-nums">${escapeHtml(note.date)}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-bosque-900 leading-snug">
+                    ${escapeHtml(note.title)}
+                  </h3>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                  <button type="button" onclick="deleteNoteById(${note.id})" title="Eliminar nota" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                    Borrar
+                  </button>
+                  <button type="button" onclick="toggleSingleNote(${note.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+                    ${note.expanded ? 'Ocultar ▲' : 'Leer ▼'}
+                  </button>
+                </div>
+              </div>
+
+              ${note.expanded ? `
+                <div class="px-5 pb-5 pt-2 border-t border-slate-100 text-sm">
+                  ${renderBasicMarkdown(note.body)}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openExportModal() {
+      const cleanExport = notesData.map(({ id, title, category, date, body }) => ({
+        id,
+        title,
+        category,
+        date,
+        expanded: false,
+        body,
+      }));
+      const snippet = `// Pega este bloque sustituyendo INITIAL_NOTES en index.html\nconst INITIAL_NOTES = ${JSON.stringify(cleanExport, null, 2)};`;
+      document.getElementById('exportJsonOutput').value = snippet;
+      document.getElementById('exportJsonModal').classList.remove('hidden');
+    }
+
+    function closeExportModal() {
+      document.getElementById('exportJsonModal').classList.add('hidden');
+    }
+
+    function copyExportBlock() {
+      const el = document.getElementById('exportJsonOutput');
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast('Bloque JSON/JS copiado al portapapeles');
+      } catch (e) {
+        showToast('Selecciona el texto y cópialo manualmente');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // MÓDULO B: GESTIÓN PASIVA (INTERÉS COMPUESTO + REBALANCEO EXCEL)
+    // -----------------------------------------------------------------------
+    let heroChartInstance = null;
+    let compoundDetailChartInstance = null;
+    let rebalanceChartInstance = null;
+    let heroMode = 'compound'; // 'compound' o 'live'
+    let cachedLiveSeries = null;
+
+    const compoundState = {
+      initial: 15000,
+      monthly: 500,
+      rate: 7.5,
+      inflation: 2.5,
+      years: 20,
+    };
+
+    function syncCompoundControl(field, rawValue) {
+      const parsed = parseFloat(rawValue);
+      const safeVal = Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+
+      if (field === 'initial') {
+        compoundState.initial = safeVal;
+        document.getElementById('simInitialNum').value = safeVal;
+        document.getElementById('simInitialRange').value = Math.min(250000, safeVal);
+      } else if (field === 'monthly') {
+        compoundState.monthly = safeVal;
+        document.getElementById('simMonthlyNum').value = safeVal;
+        document.getElementById('simMonthlyRange').value = Math.min(5000, safeVal);
+      } else if (field === 'rate') {
+        compoundState.rate = Math.min(40, safeVal);
+        document.getElementById('simRateNum').value = compoundState.rate;
+        document.getElementById('simRateRange').value = Math.min(18, compoundState.rate);
+      } else if (field === 'inflation') {
+        compoundState.inflation = Math.min(25, safeVal);
+        document.getElementById('simInflationNum').value = compoundState.inflation;
+        document.getElementById('simInflationRange').value = Math.min(10, compoundState.inflation);
+      } else if (field === 'years') {
+        const yrs = Math.max(1, Math.min(50, Math.round(safeVal || 1)));
+        compoundState.years = yrs;
+        document.getElementById('simYearsNum').value = yrs;
+        document.getElementById('simYearsRange').value = Math.min(45, yrs);
+      }
+
+      heroMode = 'compound';
+      updateCompoundSimulation();
+    }
+
+    function resetCompoundDefaults() {
+      syncCompoundControl('initial', 15000);
+      syncCompoundControl('monthly', 500);
+      syncCompoundControl('rate', 7.5);
+      syncCompoundControl('inflation', 2.5);
+      syncCompoundControl('years', 20);
+      showToast('Simulador restablecido');
+    }
+
+    function updateCompoundSimulation() {
+      const { initial, monthly, rate, inflation, years } = compoundState;
+      const annualRate = rate / 100;
+      const annualInf = inflation / 100;
+      const monthlyRate = Math.pow(1 + annualRate, 1 / 12) - 1;
+
+      const labels = [];
+      const investedSeries = [];
+      const interestSeries = [];
+      const nominalSeries = [];
+      const realSeries = [];
+
+      let balance = initial;
+      let totalInvested = initial;
+
+      for (let y = 0; y <= years; y++) {
+        labels.push(y === 0 ? 'Hoy' : `Año ${y}`);
+        const invRounded = Math.round(totalInvested);
+        const nomRounded = Math.round(balance);
+        const intRounded = Math.max(0, nomRounded - invRounded);
+        const realRounded = Math.round(balance / Math.pow(1 + annualInf, y));
+
+        investedSeries.push(invRounded);
+        interestSeries.push(intRounded);
+        nominalSeries.push(nomRounded);
+        realSeries.push(realRounded);
+
+        for (let m = 0; m < 12; m++) {
+          balance = (balance + monthly) * (1 + monthlyRate);
+          totalInvested += monthly;
+        }
+      }
+
+      const finalInvested = investedSeries[years];
+      const finalInterest = interestSeries[years];
+      const finalNominal = nominalSeries[years];
+      const finalReal = realSeries[years];
+
+      document.getElementById('kpiTotalInvested').textContent = fmtEur(finalInvested);
+      document.getElementById('kpiTotalInterest').textContent = fmtEur(finalInterest);
+      document.getElementById('kpiFinalNominal').textContent = fmtEur(finalNominal);
+      document.getElementById('kpiFinalReal').textContent = fmtEur(finalReal);
+
+      renderCompoundDetailChart(labels, investedSeries, interestSeries, realSeries);
+
+      if (heroMode === 'compound') {
+        renderHeroChart({
+          badge: 'Simulador de Interés Compuesto',
+          title: `Proyección a ${years} años (${rate}% anual · ${inflation}% inflación)`,
+          kpiLabel: 'Capital Final Nominal',
+          kpiValue: fmtEur(finalNominal),
+          footer: `Poder adquisitivo real estimado: ${fmtEur(finalReal)}`,
+          labels,
+          primaryLabel: 'Patrimonio Nominal (€)',
+          primaryData: nominalSeries,
+          secondaryLabel: 'Capital Aportado (€)',
+          secondaryData: investedSeries,
+        });
+      }
+    }
+
+    function renderHeroChart(config) {
+      const ctx = document.getElementById('heroEvolutionChart').getContext('2d');
+      document.getElementById('heroChartBadge').textContent = config.badge;
+      document.getElementById('heroChartTitle').textContent = config.title;
+      document.getElementById('heroChartKpiLabel').textContent = config.kpiLabel;
+      document.getElementById('heroChartKpiValue').textContent = config.kpiValue;
+      document.getElementById('heroChartFooter').textContent = config.footer;
+
+      if (heroChartInstance) {
+        heroChartInstance.destroy();
+      }
+
+      heroChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: config.labels,
+          datasets: [
+            {
+              label: config.primaryLabel,
+              data: config.primaryData,
+              borderColor: '#FFFFFF',
+              backgroundColor: 'rgba(217, 107, 39, 0.24)',
+              borderWidth: 3,
+              pointRadius: config.labels.length > 25 ? 0 : 2.5,
+              pointHoverRadius: 5,
+              fill: true,
+              tension: 0.3,
+            },
+            {
+              label: config.secondaryLabel,
+              data: config.secondaryData,
+              borderColor: '#E07A38',
+              backgroundColor: 'transparent',
+              borderWidth: 2.5,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.25,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: {
+                color: '#ECFDF5',
+                boxWidth: 14,
+                font: { size: 11, weight: '600' },
+              },
+            },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${fmtEur(context.parsed.y)}`,
+              },
+            },
+          },
+          scales: {
+            x: {
+              ticks: { color: '#A7F3D0', maxTicksLimit: 8, font: { size: 10 } },
+              grid: { color: 'rgba(255, 255, 255, 0.08)' },
+            },
+            y: {
+              ticks: {
+                color: '#A7F3D0',
+                font: { size: 10 },
+                callback: (val) => (Math.abs(val) >= 1000 ? `${Math.round(val / 1000)}k €` : `${val} €`),
+              },
+              grid: { color: 'rgba(255, 255, 255, 0.12)' },
+            },
+          },
+        },
+      });
+    }
+
+    function renderCompoundDetailChart(labels, investedSeries, interestSeries, realSeries) {
+      const ctx = document.getElementById('compoundDetailChart').getContext('2d');
+      if (compoundDetailChartInstance) {
+        compoundDetailChartInstance.destroy();
+      }
+
+      compoundDetailChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Capital aportado',
+              data: investedSeries,
+              backgroundColor: '#12372A',
+              stack: 'patrimonio',
+              borderRadius: 3,
+            },
+            {
+              label: 'Intereses acumulados',
+              data: interestSeries,
+              backgroundColor: '#276B52',
+              stack: 'patrimonio',
+              borderRadius: 3,
+            },
+            {
+              label: 'Poder adquisitivo real',
+              data: realSeries,
+              type: 'line',
+              borderColor: '#D96B27',
+              backgroundColor: '#D96B27',
+              borderWidth: 2.5,
+              pointRadius: 2,
+              tension: 0.3,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#334155', font: { size: 11, weight: '600' } } },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${fmtEur(context.parsed.y)}`,
+              },
+            },
+          },
+          scales: {
+            x: { stacked: true, ticks: { color: '#475569', maxTicksLimit: 10, font: { size: 10 } }, grid: { display: false } },
+            y: {
+              stacked: true,
+              ticks: {
+                color: '#475569',
+                font: { size: 10 },
+                callback: (val) => (Math.abs(val) >= 1000 ? `${Math.round(val / 1000)}k €` : `${val} €`),
+              },
+              grid: { color: '#E2E8F0' },
+            },
+          },
+        },
+      });
+    }
+
+    // Tabla de rebalanceo tipo Excel
+    const INITIAL_PORTFOLIO = [
+      { name: 'Renta Variable Global (MSCI World)', target: 65, current: 18500 },
+      { name: 'Mercados Emergentes', target: 10, current: 2400 },
+      { name: 'Renta Fija / Monetario', target: 15, current: 4900 },
+      { name: 'Oro / Activo Refugio', target: 10, current: 2700 },
+    ];
+
+    let portfolioRows = loadStoredPortfolio();
+
+    function loadStoredPortfolio() {
+      try {
+        const raw = localStorage.getItem('bitacora_capital_portfolio_v1');
+        if (!raw) return [...INITIAL_PORTFOLIO];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...INITIAL_PORTFOLIO];
+      } catch (e) {
+        return [...INITIAL_PORTFOLIO];
+      }
+    }
+
+    function persistPortfolio() {
+      try {
+        localStorage.setItem('bitacora_capital_portfolio_v1', JSON.stringify(portfolioRows));
+      } catch (e) {
+        // Ignorar errores de cuota
+      }
+    }
+
+    function buildRebalanceTable() {
+      const tbody = document.getElementById('rebalanceTableBody');
+      tbody.innerHTML = portfolioRows
+        .map(
+          (row, idx) => `
+          <tr class="hover:bg-marfil-50 transition">
+            <td class="p-2">
+              <input type="text" value="${escapeHtml(row.name)}" onchange="editPortfolioCell(${idx}, 'name', this.value)" class="w-full min-w-[170px] px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+            </td>
+            <td class="p-2 text-right">
+              <input type="number" min="0" max="100" step="1" value="${row.target}" oninput="editPortfolioCell(${idx}, 'target', this.value)" class="w-20 px-2 py-1.5 rounded-lg bg-emerald-50/60 border border-emerald-200 text-right font-mono font-bold text-bosque-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+            </td>
+            <td class="p-2 text-right">
+              <input type="number" min="0" step="100" value="${row.current}" oninput="editPortfolioCell(${idx}, 'current', this.value)" class="w-28 px-2 py-1.5 rounded-lg bg-emerald-50/60 border border-emerald-200 text-right font-mono font-bold text-bosque-900 focus:outline-none focus:ring-2 focus:ring-bosque-700" />
+            </td>
+            <td id="reb-curpct-${idx}" class="p-2 text-right font-mono text-slate-600">0.0%</td>
+            <td id="reb-dev-${idx}" class="p-2 text-right font-mono font-bold">0.0%</td>
+            <td id="reb-buy-${idx}" class="p-2 text-right font-mono font-extrabold bg-amber-50/60 text-ambar-700">0 €</td>
+            <td class="p-2 text-center">
+              <button type="button" onclick="deletePortfolioRow(${idx})" title="Eliminar fila" class="text-slate-400 hover:text-rose-600 px-1.5 py-1 cursor-pointer">✕</button>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+
+      recalculateRebalance();
+    }
+
+    function editPortfolioCell(index, field, val) {
+      if (!portfolioRows[index]) return;
+      if (field === 'name') {
+        portfolioRows[index].name = val;
+      } else {
+        const num = parseFloat(val);
+        portfolioRows[index][field] = Number.isFinite(num) ? Math.max(0, num) : 0;
+      }
+      persistPortfolio();
+      recalculateRebalance();
+    }
+
+    function addRebalanceRow() {
+      portfolioRows.push({ name: 'Nueva Posición', target: 0, current: 0 });
+      persistPortfolio();
+      buildRebalanceTable();
+    }
+
+    function deletePortfolioRow(index) {
+      if (portfolioRows.length <= 1) {
+        showToast('Mantén al menos un activo en la tabla');
+        return;
+      }
+      portfolioRows.splice(index, 1);
+      persistPortfolio();
+      buildRebalanceTable();
+    }
+
+    function recalculateRebalance() {
+      const cashInput = parseFloat(document.getElementById('rebalanceNewCash').value);
+      const newCash = Number.isFinite(cashInput) ? Math.max(0, cashInput) : 0;
+
+      const totalCurrent = portfolioRows.reduce((acc, r) => acc + (r.current || 0), 0);
+      const totalTarget = portfolioRows.reduce((acc, r) => acc + (r.target || 0), 0);
+      const projectedTotal = totalCurrent + newCash;
+
+      document.getElementById('rebTotalTarget').textContent = `${totalTarget.toFixed(1)}%`;
+      document.getElementById('rebTotalCurrent').textContent = fmtEur(totalCurrent);
+      document.getElementById('rebWeightWarning').classList.toggle('hidden', Math.abs(totalTarget - 100) < 0.05);
+
+      // Calcular cuánto falta para alcanzar el peso objetivo sobre el patrimonio futuro
+      const shortfalls = portfolioRows.map((r) => {
+        const desiredAmount = projectedTotal * ((r.target || 0) / 100);
+        return Math.max(0, desiredAmount - (r.current || 0));
+      });
+      const sumShortfalls = shortfalls.reduce((a, b) => a + b, 0);
+
+      let totalBuy = 0;
+      const chartLabels = [];
+      const actualPctSeries = [];
+      const targetPctSeries = [];
+
+      portfolioRows.forEach((row, idx) => {
+        const curPct = totalCurrent > 0 ? (row.current / totalCurrent) * 100 : 0;
+        const deviation = curPct - (row.target || 0);
+
+        let buyAmt = 0;
+        if (newCash > 0) {
+          if (sumShortfalls > 0) {
+            buyAmt = (shortfalls[idx] / sumShortfalls) * newCash;
+          } else if (totalTarget > 0) {
+            buyAmt = ((row.target || 0) / totalTarget) * newCash;
+          }
+        }
+        totalBuy += buyAmt;
+
+        const curPctCell = document.getElementById(`reb-curpct-${idx}`);
+        const devCell = document.getElementById(`reb-dev-${idx}`);
+        const buyCell = document.getElementById(`reb-buy-${idx}`);
+
+        if (curPctCell) curPctCell.textContent = `${curPct.toFixed(1)}%`;
+        if (devCell) {
+          devCell.textContent = `${deviation >= 0 ? '+' : ''}${deviation.toFixed(1)}%`;
+          devCell.className = `p-2 text-right font-mono font-bold ${
+            deviation < -0.5 ? 'text-ambar-700' : deviation > 0.5 ? 'text-bosque-700' : 'text-slate-500'
+          }`;
+        }
+        if (buyCell) buyCell.textContent = fmtEur(buyAmt);
+
+        chartLabels.push(row.name.split('(')[0].trim());
+        actualPctSeries.push(Number(curPct.toFixed(1)));
+        targetPctSeries.push(Number((row.target || 0).toFixed(1)));
+      });
+
+      document.getElementById('rebTotalBuy').textContent = fmtEur(totalBuy);
+      renderRebalanceAllocationChart(chartLabels, actualPctSeries, targetPctSeries);
+    }
+
+    function renderRebalanceAllocationChart(labels, actualPct, targetPct) {
+      const ctx = document.getElementById('rebalanceAllocationChart').getContext('2d');
+      if (rebalanceChartInstance) {
+        rebalanceChartInstance.destroy();
+      }
+
+      rebalanceChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Actual %',
+              data: actualPct,
+              backgroundColor: '#12372A',
+              borderRadius: 6,
+            },
+            {
+              label: 'Objetivo %',
+              data: targetPct,
+              backgroundColor: '#D96B27',
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#334155', font: { size: 11, weight: '600' } } },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${context.parsed.y}%`,
+              },
+            },
+          },
+          scales: {
+            x: { ticks: { color: '#475569', font: { size: 10 } }, grid: { display: false } },
+            y: {
+              ticks: { color: '#475569', font: { size: 10 }, callback: (v) => `${v}%` },
+              grid: { color: '#E2E8F0' },
+            },
+          },
+        },
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // MÓDULO C: INVERSIÓN INMOBILIARIA
+    // -----------------------------------------------------------------------
+    let reMonthlyChartInstance = null;
+    let reAmortChartInstance = null;
+
+    function toggleMortgageInputs() {
+      const enabled = document.getElementById('reMortgageToggle').checked;
+      const fields = document.getElementById('reMortgageFields');
+      const knob = document.getElementById('reToggleKnob');
+
+      fields.classList.toggle('opacity-45', !enabled);
+      fields.classList.toggle('pointer-events-none', !enabled);
+      knob.classList.toggle('translate-x-5', enabled);
+      knob.classList.toggle('translate-x-0', !enabled);
+
+      calculateRealEstateModel();
+    }
+
+    function calculateRealEstateModel() {
+      const price = Math.max(0, parseFloat(document.getElementById('rePrice').value) || 0);
+      const taxesPct = Math.max(0, parseFloat(document.getElementById('reTaxesPct').value) || 0) / 100;
+      const closingCosts = Math.max(0, parseFloat(document.getElementById('reClosingCosts').value) || 0);
+      const renovation = Math.max(0, parseFloat(document.getElementById('reRenovation').value) || 0);
+
+      const hasMortgage = document.getElementById('reMortgageToggle').checked;
+      const ltvPct = hasMortgage
+        ? Math.min(100, Math.max(0, parseFloat(document.getElementById('reLtvPct').value) || 0)) / 100
+        : 0;
+      const interestRate = Math.max(0, parseFloat(document.getElementById('reInterestPct').value) || 0) / 100;
+      const loanYears = Math.max(1, Math.min(45, parseInt(document.getElementById('reLoanYears').value, 10) || 25));
+
+      const monthlyRent = Math.max(0, parseFloat(document.getElementById('reMonthlyRent').value) || 0);
+      const annualFixed = Math.max(0, parseFloat(document.getElementById('reAnnualFixed').value) || 0);
+      const vacancyMaintPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('reVacancyMaintPct').value) || 0)) / 100;
+
+      // Inversión total y capital propio
+      const taxesAmount = price * taxesPct;
+      const totalInvestment = price + taxesAmount + closingCosts + renovation;
+      const loanAmount = price * ltvPct;
+      const ownCapital = Math.max(0, totalInvestment - loanAmount);
+
+      // Cuota hipotecaria mensual (sistema francés)
+      let monthlyMortgage = 0;
+      if (hasMortgage && loanAmount > 0) {
+        const r = interestRate / 12;
+        const n = loanYears * 12;
+        monthlyMortgage = r > 0 ? (loanAmount * r) / (1 - Math.pow(1 + r, -n)) : loanAmount / n;
+      }
+
+      // Ingresos y gastos operativos
+      const annualRent = monthlyRent * 12;
+      const vacancyMaintAnnual = annualRent * vacancyMaintPct;
+      const totalOperatingAnnual = annualFixed + vacancyMaintAnnual;
+      const netOperatingIncome = annualRent - totalOperatingAnnual; // NOI anual
+
+      const annualMortgage = monthlyMortgage * 12;
+      const annualCashFlow = netOperatingIncome - annualMortgage;
+      const monthlyCashFlow = annualCashFlow / 12;
+
+      // Métricas clave
+      const grossYield = totalInvestment > 0 ? (annualRent / totalInvestment) * 100 : 0;
+      const netYield = totalInvestment > 0 ? (netOperatingIncome / totalInvestment) * 100 : 0;
+      const roce = ownCapital > 0 ? (annualCashFlow / ownCapital) * 100 : 0;
+
+      document.getElementById('reTotalInvestment').textContent = fmtEur(totalInvestment);
+      document.getElementById('reOwnCapitalOut').textContent = fmtEur(ownCapital);
+      document.getElementById('reMortgageSummaryText').textContent = hasMortgage
+        ? `Préstamo: ${fmtEur(loanAmount)} · Cuota: ${fmtEurDec(monthlyMortgage)}/mes`
+        : 'Compra sin hipoteca (100% fondos propios)';
+
+      document.getElementById('reKpiGross').textContent = `${grossYield.toFixed(2)}%`;
+      document.getElementById('reKpiNet').textContent = `${netYield.toFixed(2)}%`;
+      document.getElementById('reKpiRoce').textContent = `${roce.toFixed(2)}%`;
+
+      const cfEl = document.getElementById('reKpiCfMonth');
+      cfEl.textContent = fmtEurDec(monthlyCashFlow);
+      cfEl.className = `text-2xl sm:text-3xl font-extrabold font-mono mt-1 ${
+        monthlyCashFlow >= 0 ? 'text-bosque-700' : 'text-rose-600'
+      }`;
+      document.getElementById('reKpiCfYearSub').textContent = `${fmtEur(annualCashFlow)} al año`;
+
+      renderRealEstateCharts({
+        monthlyRent,
+        monthlyOpExpenses: totalOperatingAnnual / 12,
+        monthlyMortgage,
+        monthlyCashFlow,
+        loanAmount,
+        interestRate,
+        loanYears,
+        annualCashFlow,
+      });
+    }
+
+    function renderRealEstateCharts(data) {
+      const ctx1 = document.getElementById('reMonthlyCompareChart').getContext('2d');
+      if (reMonthlyChartInstance) {
+        reMonthlyChartInstance.destroy();
+      }
+
+      reMonthlyChartInstance = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: ['Alquiler Bruto', 'Gastos Op.', 'Hipoteca', 'Cash-Flow Neto'],
+          datasets: [
+            {
+              label: 'Euros / mes',
+              data: [
+                Math.round(data.monthlyRent),
+                Math.round(data.monthlyOpExpenses),
+                Math.round(data.monthlyMortgage),
+                Math.round(data.monthlyCashFlow),
+              ],
+              backgroundColor: [
+                '#12372A',
+                '#64748B',
+                '#276B52',
+                data.monthlyCashFlow >= 0 ? '#D96B27' : '#DC2626',
+              ],
+              borderRadius: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${fmtEurDec(context.parsed.y)} / mes`,
+              },
+            },
+          },
+          scales: {
+            x: { ticks: { color: '#334155', font: { size: 11, weight: '600' } }, grid: { display: false } },
+            y: {
+              ticks: { color: '#475569', font: { size: 10 }, callback: (v) => `${v} €` },
+              grid: { color: '#E2E8F0' },
+            },
+          },
+        },
+      });
+
+      // Gráfica 2: Evolución anual de principal amortizado y retorno acumulado
+      const horizon = Math.min(25, Math.max(5, data.loanYears));
+      const yearsLabels = [];
+      const amortizedSeries = [];
+      const cumReturnSeries = [];
+
+      let remainingDebt = data.loanAmount;
+      const monthlyR = data.interestRate / 12;
+      let cumCashFlow = 0;
+
+      for (let y = 1; y <= horizon; y++) {
+        yearsLabels.push(`Año ${y}`);
+        cumCashFlow += data.annualCashFlow;
+
+        if (data.loanAmount > 0 && remainingDebt > 0) {
+          for (let m = 0; m < 12; m++) {
+            if (remainingDebt <= 0) break;
+            const interestPart = remainingDebt * monthlyR;
+            const principalPart = Math.min(remainingDebt, Math.max(0, data.monthlyMortgage - interestPart));
+            remainingDebt = Math.max(0, remainingDebt - principalPart);
+          }
+        }
+
+        const amortizedSoFar = data.loanAmount - remainingDebt;
+        amortizedSeries.push(Math.round(amortizedSoFar));
+        cumReturnSeries.push(Math.round(cumCashFlow + amortizedSoFar));
+      }
+
+      const ctx2 = document.getElementById('reAmortizationChart').getContext('2d');
+      if (reAmortChartInstance) {
+        reAmortChartInstance.destroy();
+      }
+
+      reAmortChartInstance = new Chart(ctx2, {
+        type: 'line',
+        data: {
+          labels: yearsLabels,
+          datasets: [
+            {
+              label: 'Retorno Acumulado (Cash-Flow + Amortización)',
+              data: cumReturnSeries,
+              borderColor: '#D96B27',
+              backgroundColor: 'rgba(217, 107, 39, 0.14)',
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 2,
+            },
+            {
+              label: 'Principal Hipotecario Amortizado',
+              data: amortizedSeries,
+              borderColor: '#12372A',
+              backgroundColor: 'transparent',
+              borderWidth: 2.5,
+              borderDash: [5, 4],
+              tension: 0.25,
+              pointRadius: 0,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#334155', font: { size: 11, weight: '600' } } },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${fmtEur(context.parsed.y)}`,
+              },
+            },
+          },
+          scales: {
+            x: { ticks: { color: '#475569', font: { size: 10 }, maxTicksLimit: 10 }, grid: { display: false } },
+            y: {
+              ticks: {
+                color: '#475569',
+                font: { size: 10 },
+                callback: (v) => (Math.abs(v) >= 1000 ? `${Math.round(v / 1000)}k €` : `${v} €`),
+              },
+              grid: { color: '#E2E8F0' },
+            },
+          },
+        },
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // MÓDULO D: DATOS EN VIVO DESDE GOOGLE SHEETS (CSV)
+    // -----------------------------------------------------------------------
+    function setSyncStatus(text, state) {
+      const el = document.getElementById('liveSyncStatus');
+      const dotClass =
+        state === 'ok' ? 'bg-emerald-500' : state === 'error' ? 'bg-rose-500' : 'bg-ambar-500';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${escapeHtml(text)}</span>`;
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function loadSampleLiveDataset() {
+      const sampleRows = [
+        ['2022', 24500, 19200],
+        ['2023', 31800, 25200],
+        ['2024', 41600, 31200],
+        ['2025', 52400, 37200],
+        ['2026', 64900, 43200],
+      ];
+
+      applyLiveSeriesRows(sampleRows, 'Ejemplo de seguimiento anual');
+      setSyncStatus('Datos de ejemplo cargados', 'ok');
+      showToast('Serie de ejemplo cargada en tabla y gráfica principal');
+    }
+
+    function applyLiveSeriesRows(rows, sourceLabel) {
+      const thead = document.getElementById('liveTableHead');
+      const tbody = document.getElementById('liveTableBody');
+
+      thead.innerHTML = `
+        <th class="py-3 px-4 font-semibold">Periodo</th>
+        <th class="py-3 px-4 font-semibold text-right">Patrimonio / Valor</th>
+        <th class="py-3 px-4 font-semibold text-right">Aportaciones</th>
+      `;
+
+      tbody.innerHTML = rows
+        .map(
+          (r) => `
+          <tr class="hover:bg-marfil-50">
+            <td class="py-2.5 px-4 font-semibold text-bosque-900">${escapeHtml(r[0])}</td>
+            <td class="py-2.5 px-4 text-right font-mono font-bold text-slate-900">${fmtEur(r[1])}</td>
+            <td class="py-2.5 px-4 text-right font-mono text-slate-600">${fmtEur(r[2])}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      cachedLiveSeries = {
+        sourceLabel,
+        labels: rows.map((r) => String(r[0])),
+        values: rows.map((r) => Number(r[1]) || 0),
+        contributions: rows.map((r) => Number(r[2]) || 0),
+      };
+
+      pushLiveSeriesToHero(true);
+    }
+
+    function pushLiveSeriesToHero(silent = false) {
+      if (!cachedLiveSeries || cachedLiveSeries.labels.length === 0) {
+        showToast('Primero carga o sincroniza datos de Google Sheets');
+        return;
+      }
+
+      heroMode = 'live';
+      const lastIdx = cachedLiveSeries.labels.length - 1;
+      const latestVal = cachedLiveSeries.values[lastIdx] || 0;
+      const nowTime = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+      renderHeroChart({
+        badge: 'Datos en Vivo · Google Sheets',
+        title: cachedLiveSeries.sourceLabel || 'Serie Sincronizada',
+        kpiLabel: `Último dato (${cachedLiveSeries.labels[lastIdx]})`,
+        kpiValue: fmtEur(latestVal),
+        footer: `Sincronizado a las ${nowTime} · Volver a simulación al editar sliders`,
+        labels: cachedLiveSeries.labels,
+        primaryLabel: 'Valor / Patrimonio (€)',
+        primaryData: cachedLiveSeries.values,
+        secondaryLabel: 'Aportaciones (€)',
+        secondaryData: cachedLiveSeries.contributions,
+      });
+
+      if (!silent) {
+        showToast('Gráfica principal actualizada con los datos en vivo');
+      }
+    }
+
+    async function syncFromGoogleSheets() {
+      const urlInput = document.getElementById('googleSheetCsvUrl');
+      const url = (urlInput.value || '').trim();
+
+      if (!url) {
+        showToast('Pega primero la URL CSV pública de Google Sheets');
+        setSyncStatus('Falta URL CSV', 'error');
+        return;
+      }
+
+      setSyncStatus('Sincronizando...', 'loading');
+
+      try {
+        localStorage.setItem('bitacora_capital_sheet_url', url);
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const csvText = await response.text();
+        const lines = csvText
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        if (lines.length === 0) {
+          throw new Error('CSV vacío');
+        }
+
+        const parsedLines = lines.map(parseCsvLine);
+        const firstCols = parsedLines[0];
+        const hasHeader = firstCols.length >= 2 && Number.isNaN(parseFloat(firstCols[1].replace(/[^\d.-]/g, '')));
+        const dataRows = hasHeader ? parsedLines.slice(1) : parsedLines;
+
+        // Detectar si son 3 columnas numéricas de serie temporal (Periodo, Valor, Aportaciones)
+        // o filas de cartera (Activo, ObjetivoPct, ValorActual)
+        const seriesRows = [];
+        const allocationRows = [];
+
+        for (const cols of dataRows) {
+          if (cols.length >= 3) {
+            const label = cols[0];
+            const n1 = parseFloat(cols[1].replace(',', '.').replace(/[^\d.-]/g, ''));
+            const n2 = parseFloat(cols[2].replace(',', '.').replace(/[^\d.-]/g, ''));
+            if (label && Number.isFinite(n1) && Number.isFinite(n2)) {
+              seriesRows.push([label, n1, n2]);
+              allocationRows.push({ name: label, target: n1, current: n2 });
+            }
+          } else if (cols.length === 2) {
+            const label = cols[0];
+            const n1 = parseFloat(cols[1].replace(',', '.').replace(/[^\d.-]/g, ''));
+            if (label && Number.isFinite(n1)) {
+              seriesRows.push([label, n1, 0]);
+            }
+          }
+        }
+
+        if (seriesRows.length === 0) {
+          throw new Error('No se encontraron filas numéricas válidas');
+        }
+
+        // Si parece tabla de cartera (suma de columna 2 cercana a 100), actualizar también rebalanceo
+        const sumCol2 = allocationRows.reduce((s, item) => s + item.target, 0);
+        if (allocationRows.length >= 2 && sumCol2 > 80 && sumCol2 <= 120) {
+          portfolioRows = allocationRows;
+          persistPortfolio();
+          buildRebalanceTable();
+        }
+
+        applyLiveSeriesRows(seriesRows, 'Google Sheets (CSV en vivo)');
+        setSyncStatus(`Actualizado (${seriesRows.length} filas)`, 'ok');
+        showToast('Datos actualizados desde Google Sheets');
+      } catch (err) {
+        setSyncStatus('Error al leer el CSV', 'error');
+        showToast('No se pudo cargar el CSV. Comprueba que esté publicado en la web.');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // INICIALIZACIÓN DE LA APLICACIÓN
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedSheetUrl = localStorage.getItem('bitacora_capital_sheet_url');
+      if (savedSheetUrl) {
+        document.getElementById('googleSheetCsvUrl').value = savedSheetUrl;
+      }
+
+      renderNotesList();
+      updateCompoundSimulation();
+      buildRebalanceTable();
+      toggleMortgageInputs();
+      goToModule('passive');
+    });
+  </script>
+</body>
+</html>
